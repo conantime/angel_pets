@@ -1,0 +1,149 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 顶部搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input">
+      <van-icon name="search" size="16" color="#999" />
+      <input placeholder="搜索宠物、话题、用户" bindinput="onSearchInput" />
+    </view>
+  </view>
+
+  <!-- 轮播图 -->
+  <view class="banner-section">
+    <swiper class="banner-swiper" indicator-dots="{{true}}" autoplay="{{true}}" interval="3000" duration="500">
+      <swiper-item wx:for="{{banners}}" wx:key="id">
+        <image src="{{item.image}}" mode="aspectFill" class="banner-image" bindtap="onBannerTap" data-item="{{item}}" />
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 功能导航 -->
+  <view class="nav-section">
+    <view class="nav-grid">
+      <view class="nav-item" wx:for="{{navItems}}" wx:key="id" bindtap="onNavTap" data-item="{{item}}">
+        <view class="nav-icon {{item.iconClass}}">
+          <van-icon name="{{item.icon}}" size="24" color="{{item.color}}" />
+        </view>
+        <text class="nav-text">{{item.text}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 附近遛狗 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">附近遛狗</text>
+      <text class="section-more" bindtap="navigateToWalkDog">查看更多</text>
+    </view>
+    <view class="walk-list">
+      <view class="walk-item" wx:for="{{nearbyWalks}}" wx:key="id" bindtap="onWalkTap" data-item="{{item}}">
+        <view class="walk-card">
+          <view class="walk-header">
+            <image class="avatar avatar-medium" src="{{item.user.avatar}}" />
+            <view class="walk-user-info">
+              <text class="walk-username">{{item.user.nickname}}</text>
+              <text class="walk-location">{{item.location}}</text>
+            </view>
+            <view class="walk-price">¥{{item.price}}</view>
+          </view>
+          <view class="walk-content">
+            <text class="walk-description">{{item.description}}</text>
+          </view>
+          <view class="walk-footer">
+            <view class="walk-tags">
+              <text class="tag tag-primary" wx:for="{{item.tags}}" wx:key="*this">{{item}}</text>
+            </view>
+            <text class="walk-time">{{item.createTime}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 热门话题 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">热门话题</text>
+      <text class="section-more" bindtap="navigateToTopics">查看更多</text>
+    </view>
+    <view class="topic-list">
+      <view class="topic-item" wx:for="{{hotTopics}}" wx:key="id" bindtap="onTopicTap" data-item="{{item}}">
+        <view class="topic-card">
+          <view class="topic-header">
+            <image class="avatar avatar-medium" src="{{item.author.avatar}}" />
+            <view class="topic-user-info">
+              <text class="topic-author">{{item.author.nickname}}</text>
+              <text class="topic-time">{{item.createTime}}</text>
+            </view>
+          </view>
+          <view class="topic-content">
+            <text class="topic-title">{{item.title}}</text>
+            <text class="topic-text">{{item.content}}</text>
+          </view>
+          <view class="topic-footer">
+            <view class="topic-stats">
+              <view class="topic-stat">
+                <van-icon name="like-o" size="14" class="topic-stat-icon" />
+                <text>{{item.likes}}</text>
+              </view>
+              <view class="topic-stat">
+                <van-icon name="comment-o" size="14" class="topic-stat-icon" />
+                <text>{{item.comments}}</text>
+              </view>
+              <view class="topic-stat">
+                <van-icon name="share-o" size="14" class="topic-stat-icon" />
+                <text>{{item.shares}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 推荐商品 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">推荐商品</text>
+      <text class="section-more" bindtap="navigateToShop">查看更多</text>
+    </view>
+    <view class="product-list">
+      <view class="product-item" wx:for="{{recommendProducts}}" wx:key="id" bindtap="onProductTap" data-item="{{item}}">
+        <view class="product-card">
+          <image class="product-image" src="{{item.image}}" mode="aspectFill" />
+          <view class="product-content">
+            <text class="product-name">{{item.name}}</text>
+            <view class="product-price-section">
+              <text class="product-price">¥{{item.price}}</text>
+              <text class="product-original-price" wx:if="{{item.originalPrice}}">¥{{item.originalPrice}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 宠物短视频 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">宠物短视频</text>
+      <text class="section-more" bindtap="navigateToVideos">查看更多</text>
+    </view>
+    <view class="video-list">
+      <view class="video-item" wx:for="{{petVideos}}" wx:key="id" bindtap="onVideoTap" data-item="{{item}}">
+        <view class="video-card">
+          <view class="video-container">
+            <image class="video-cover" src="{{item.cover}}" mode="aspectFill" />
+            <view class="video-play-icon">
+              <van-icon name="play-circle-o" size="40" color="#fff" />
+            </view>
+          </view>
+          <view class="video-content">
+            <text class="video-title">{{item.title}}</text>
+            <text class="video-author">{{item.author.nickname}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view> 

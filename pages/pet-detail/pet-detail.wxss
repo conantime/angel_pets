@@ -1,0 +1,190 @@
+/* pages/pet-detail/pet-detail.wxss */
+
+.container {
+  background: #f8f8f8;
+  min-height: 100vh;
+}
+
+.pet-info {
+  background: #fff;
+}
+
+.pet-header {
+  position: relative;
+}
+
+.pet-images {
+  height: 500rpx;
+  width: 100%;
+}
+
+.pet-image {
+  width: 100%;
+  height: 100%;
+}
+
+.pet-basic-info {
+  padding: 30rpx;
+}
+
+.pet-name-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.pet-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.pet-status {
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+.pet-status.available {
+  background: #E8F5E8;
+  color: #4CAF50;
+}
+
+.pet-status.unavailable {
+  background: #FFEBEE;
+  color: #F44336;
+}
+
+.pet-details {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.pet-detail-item {
+  display: flex;
+  align-items: center;
+}
+
+.label {
+  font-size: 28rpx;
+  color: #666;
+  width: 120rpx;
+}
+
+.value {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.pet-description {
+  padding: 30rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.description-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15rpx;
+  display: block;
+}
+
+.description-text {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.6;
+  display: block;
+}
+
+.pet-tags {
+  padding: 0 30rpx 30rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.tags-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15rpx;
+  display: block;
+}
+
+.tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15rpx;
+}
+
+.owner-info {
+  padding: 30rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.owner-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.owner-card {
+  display: flex;
+  align-items: center;
+  background: #f8f8f8;
+  padding: 20rpx;
+  border-radius: 12rpx;
+}
+
+.owner-details {
+  flex: 1;
+  margin-left: 20rpx;
+}
+
+.owner-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 5rpx;
+}
+
+.owner-location {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+}
+
+.owner-actions {
+  margin-left: 20rpx;
+}
+
+/* 加载状态 */
+.loading {
+  text-align: center;
+  padding: 100rpx 0;
+  color: #999;
+}
+
+/* 错误状态 */
+.error {
+  text-align: center;
+  padding: 100rpx 30rpx;
+  color: #999;
+}
+
+.error-icon {
+  font-size: 120rpx;
+  margin-bottom: 20rpx;
+}
+
+.error-desc {
+  font-size: 26rpx;
+  color: #ccc;
+  margin: 10rpx 0 30rpx;
+  display: block;
+} 

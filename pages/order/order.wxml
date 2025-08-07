@@ -1,0 +1,45 @@
+<!--pages/order/order.wxml-->
+<view class="container">
+  <!-- 订单列表 -->
+  <view class="order-list">
+    <view class="order-item" wx:for="{{orderList}}" wx:key="id" bindtap="onOrderTap" data-item="{{item}}">
+      <view class="order-card">
+        <view class="order-header">
+          <text class="order-number">订单号：{{item.orderNumber}}</text>
+          <text class="order-status {{item.status}}">{{item.statusText}}</text>
+        </view>
+        
+        <view class="order-content">
+          <view class="order-info">
+            <text class="order-type">{{item.typeText}}</text>
+            <text class="order-time">{{item.createTime}}</text>
+          </view>
+          
+          <view class="order-details">
+            <text class="order-title">{{item.title}}</text>
+            <text class="order-desc">{{item.description}}</text>
+          </view>
+          
+          <view class="order-price">
+            <text class="price-label">金额：</text>
+            <text class="price-value">¥{{item.amount}}</text>
+          </view>
+        </view>
+        
+        <view class="order-actions">
+          <button class="btn btn-secondary" wx:if="{{item.status === 'pending'}}" bindtap="onCancelOrder" data-item="{{item}}">取消订单</button>
+          <button class="btn btn-primary" wx:if="{{item.status === 'pending'}}" bindtap="onPayOrder" data-item="{{item}}">立即支付</button>
+          <button class="btn btn-primary" wx:if="{{item.status === 'completed'}}" bindtap="onReviewOrder" data-item="{{item}}">评价</button>
+          <button class="btn btn-secondary" wx:if="{{item.status === 'shipped'}}" bindtap="onConfirmReceive" data-item="{{item}}">确认收货</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{orderList.length === 0}}">
+    <view class="empty-icon">📦</view>
+    <text>暂无订单</text>
+    <text class="empty-desc">去商城逛逛吧！</text>
+  </view>
+</view>

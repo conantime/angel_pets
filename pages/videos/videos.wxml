@@ -1,0 +1,133 @@
+<!--pages/videos/videos.wxml-->
+<view class="container">
+  <!-- 顶部搜索和分类 -->
+  <view class="header">
+    <view class="search-section">
+      <view class="search-input">
+        <van-icon name="search" size="16" color="#999" />
+        <input placeholder="搜索视频" bindinput="onSearchInput" />
+      </view>
+      <view class="filter-btn" bindtap="showFilter">
+        <van-icon name="filter-o" size="20" color="#666" />
+      </view>
+    </view>
+    
+    <!-- 分类标签 -->
+    <scroll-view class="category-tabs" scroll-x="{{true}}">
+      <view class="category-tab {{currentCategory === item.id ? 'active' : ''}}" 
+            wx:for="{{categories}}" wx:key="id" 
+            bindtap="selectCategory" data-category="{{item}}">
+        <text>{{item.name}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 发布按钮 -->
+  <view class="publish-btn" bindtap="navigateToPublish">
+    <van-icon name="plus" size="20" color="#fff" />
+    <text>发布视频</text>
+  </view>
+
+  <!-- 视频列表 -->
+  <view class="video-list">
+    <view class="video-item" wx:for="{{videoList}}" wx:key="id" bindtap="onVideoTap" data-item="{{item}}">
+      <view class="video-card">
+        <view class="video-container">
+          <image class="video-cover" src="{{item.cover}}" mode="aspectFill" />
+          <view class="video-play-icon">
+            <van-icon name="play-circle-o" size="40" color="#fff" />
+          </view>
+          <view class="video-duration">{{item.duration}}</view>
+        </view>
+        
+        <view class="video-content">
+          <view class="video-header">
+            <image class="avatar avatar-small" src="{{item.author.avatar}}" />
+            <view class="video-user-info">
+              <text class="video-author">{{item.author.nickname}}</text>
+              <text class="video-time">{{item.createTime}}</text>
+            </view>
+            <view class="video-actions">
+              <view class="action-btn" bindtap="onFollow" data-item="{{item}}">
+                <van-icon name="{{item.isFollowed ? 'star' : 'star-o'}}" size="16" color="{{item.isFollowed ? '#FF9800' : '#999'}}" />
+              </view>
+            </view>
+          </view>
+          
+          <text class="video-title">{{item.title}}</text>
+          <text class="video-desc">{{item.description}}</text>
+          
+          <view class="video-tags">
+            <text class="tag tag-primary" wx:for="{{item.tags}}" wx:key="*this">{{item}}</text>
+          </view>
+          
+          <view class="video-footer">
+            <view class="video-stats">
+              <view class="video-stat" bindtap="onLike" data-item="{{item}}">
+                <van-icon name="{{item.isLiked ? 'like' : 'like-o'}}" size="16" color="{{item.isLiked ? '#FF5722' : '#999'}}" />
+                <text>{{item.likes}}</text>
+              </view>
+              <view class="video-stat" bindtap="onComment" data-item="{{item}}">
+                <van-icon name="comment-o" size="16" color="#999" />
+                <text>{{item.comments}}</text>
+              </view>
+              <view class="video-stat" bindtap="onShare" data-item="{{item}}">
+                <van-icon name="share-o" size="16" color="#999" />
+                <text>{{item.shares}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{videoList.length === 0 && !loading}}">
+    <view class="empty-icon">📹</view>
+    <text>暂无视频</text>
+    <text class="empty-desc">快来发布第一个视频吧！</text>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <van-loading size="24px">加载中...</van-loading>
+  </view>
+
+  <!-- 筛选弹窗 -->
+  <van-popup show="{{showFilterPopup}}" position="bottom" bind:close="hideFilter">
+    <view class="filter-popup">
+      <view class="filter-header">
+        <text class="filter-title">筛选条件</text>
+        <view class="filter-actions">
+          <text class="filter-reset" bindtap="resetFilter">重置</text>
+          <text class="filter-confirm" bindtap="confirmFilter">确定</text>
+        </view>
+      </view>
+      
+      <view class="filter-content">
+        <!-- 视频类型 -->
+        <view class="filter-section">
+          <text class="filter-label">视频类型</text>
+          <view class="video-type-options">
+            <text class="video-type-option {{filterForm.videoTypes.includes(item) ? 'active' : ''}}" 
+                  wx:for="{{videoTypes}}" wx:key="*this" 
+                  bindtap="toggleVideoType" data-type="{{item}}">
+              {{item}}
+            </text>
+          </view>
+        </view>
+        
+        <!-- 排序方式 -->
+        <view class="filter-section">
+          <text class="filter-label">排序方式</text>
+          <view class="sort-options">
+            <text class="sort-option {{filterForm.sort === 'latest' ? 'active' : ''}}" bindtap="selectSort" data-sort="latest">最新发布</text>
+            <text class="sort-option {{filterForm.sort === 'hot' ? 'active' : ''}}" bindtap="selectSort" data-sort="hot">热门视频</text>
+            <text class="sort-option {{filterForm.sort === 'likes' ? 'active' : ''}}" bindtap="selectSort" data-sort="likes">点赞最多</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </van-popup>
+</view> 

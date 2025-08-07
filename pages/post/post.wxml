@@ -1,0 +1,105 @@
+<!--pages/post/post.wxml-->
+<view class="container">
+  <view class="post-form">
+    <!-- 发布类型选择 -->
+    <view class="form-section">
+      <text class="section-title">发布类型</text>
+      <view class="type-selector">
+        <view class="type-option {{postType === 'walk' ? 'active' : ''}}" bindtap="selectType" data-type="walk">
+          <van-icon name="location-o" size="24" color="{{postType === 'walk' ? '#4CAF50' : '#999'}}" />
+          <text>遛狗服务</text>
+        </view>
+        <view class="type-option {{postType === 'topic' ? 'active' : ''}}" bindtap="selectType" data-type="topic">
+          <van-icon name="chat-o" size="24" color="{{postType === 'topic' ? '#4CAF50' : '#999'}}" />
+          <text>话题讨论</text>
+        </view>
+        <view class="type-option {{postType === 'video' ? 'active' : ''}}" bindtap="selectType" data-type="video">
+          <van-icon name="video-o" size="24" color="{{postType === 'video' ? '#4CAF50' : '#999'}}" />
+          <text>短视频</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 标题输入 -->
+    <view class="form-section">
+      <text class="section-title">标题</text>
+      <input class="title-input" placeholder="请输入标题" value="{{form.title}}" bindinput="onTitleInput" />
+    </view>
+
+    <!-- 内容输入 -->
+    <view class="form-section">
+      <text class="section-title">内容描述</text>
+      <textarea class="content-input" placeholder="请输入详细内容" value="{{form.content}}" bindinput="onContentInput" maxlength="500" />
+      <text class="char-count">{{form.content.length}}/500</text>
+    </view>
+
+    <!-- 遛狗服务特有字段 -->
+    <view class="form-section" wx:if="{{postType === 'walk'}}">
+      <text class="section-title">服务信息</text>
+      <view class="service-info">
+        <view class="info-item">
+          <text class="label">价格（元/小时）：</text>
+          <input class="price-input" type="number" placeholder="请输入价格" value="{{form.price}}" bindinput="onPriceInput" />
+        </view>
+        <view class="info-item">
+          <text class="label">服务时长：</text>
+          <picker mode="selector" range="{{durationOptions}}" value="{{durationIndex}}" bindchange="onDurationChange">
+            <view class="picker-text">{{durationOptions[durationIndex]}}</view>
+          </picker>
+        </view>
+        <view class="info-item">
+          <text class="label">服务时间：</text>
+          <picker mode="multiSelector" range="{{timeOptions}}" value="{{timeIndex}}" bindchange="onTimeChange">
+            <view class="picker-text">{{timeText}}</view>
+          </picker>
+        </view>
+      </view>
+    </view>
+
+    <!-- 图片上传 -->
+    <view class="form-section">
+      <text class="section-title">图片</text>
+      <view class="image-uploader">
+        <view class="image-list">
+          <view class="image-item" wx:for="{{form.images}}" wx:key="*this">
+            <image src="{{item}}" mode="aspectFill" class="uploaded-image" />
+            <view class="image-delete" bindtap="deleteImage" data-index="{{index}}">
+              <van-icon name="cross" size="16" color="#fff" />
+            </view>
+          </view>
+          <view class="upload-btn" bindtap="chooseImage" wx:if="{{form.images.length < 9}}">
+            <van-icon name="plus" size="30" color="#999" />
+            <text>添加图片</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 标签选择 -->
+    <view class="form-section">
+      <text class="section-title">标签</text>
+      <view class="tag-selector">
+        <view class="tag-option {{form.tags.includes(item) ? 'active' : ''}}" 
+              wx:for="{{tagOptions}}" wx:key="*this" 
+              bindtap="toggleTag" data-tag="{{item}}">
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 位置信息 -->
+    <view class="form-section">
+      <text class="section-title">位置信息</text>
+      <view class="location-info">
+        <text class="location-text">{{form.location || '点击选择位置'}}</text>
+        <button class="location-btn" bindtap="chooseLocation">选择位置</button>
+      </view>
+    </view>
+
+    <!-- 发布按钮 -->
+    <view class="form-actions">
+      <button class="btn btn-secondary" bindtap="onCancel">取消</button>
+      <button class="btn btn-primary" bindtap="onSubmit" loading="{{submitting}}">发布</button>
+    </view>
+  </view>
+</view>

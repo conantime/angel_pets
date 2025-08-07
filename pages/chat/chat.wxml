@@ -1,0 +1,28 @@
+<!--pages/chat/chat.wxml-->
+<view class="container">
+  <!-- 聊天列表 -->
+  <view class="chat-list">
+    <view class="chat-item" wx:for="{{chatList}}" wx:key="id" bindtap="onChatTap" data-item="{{item}}">
+      <view class="chat-card">
+        <image class="avatar avatar-medium" src="{{item.avatar}}" />
+        <view class="chat-content">
+          <view class="chat-header">
+            <text class="chat-name">{{item.name}}</text>
+            <text class="chat-time">{{item.lastTime}}</text>
+          </view>
+          <text class="chat-message">{{item.lastMessage}}</text>
+        </view>
+        <view class="chat-badge" wx:if="{{item.unreadCount > 0}}">
+          <text>{{item.unreadCount}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{chatList.length === 0}}">
+    <view class="empty-icon">💬</view>
+    <text>暂无聊天记录</text>
+    <text class="empty-desc">开始和其他用户聊天吧！</text>
+  </view>
+</view>

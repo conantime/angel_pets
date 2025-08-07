@@ -1,0 +1,86 @@
+<!--pages/login/login.wxml-->
+<view class="login-container">
+  <!-- 背景装饰 -->
+  <view class="bg-decoration">
+    <image class="bg-image" src="/images/login-bg.jpg" mode="aspectFill"></image>
+    <view class="bg-overlay"></view>
+  </view>
+  
+  <!-- 主要内容 -->
+  <view class="content">
+    <!-- Logo和标题 -->
+    <view class="header">
+      <image class="logo" src="/images/logo.png" mode="aspectFit"></image>
+      <text class="title">宠物社区</text>
+      <text class="subtitle">连接宠物爱好者，分享快乐时光</text>
+    </view>
+    
+    <!-- 登录表单 -->
+    <view class="login-form">
+      <view class="welcome-text">
+        <text class="welcome-title">欢迎来到宠物社区</text>
+        <text class="welcome-desc">登录后可以享受更多功能</text>
+      </view>
+      
+      <!-- 微信登录按钮 -->
+      <view class="login-buttons">
+        <button 
+          class="wechat-login-btn" 
+          open-type="getUserInfo" 
+          bindgetuserinfo="onGetUserInfo"
+          loading="{{loading}}"
+        >
+          <image class="wechat-icon" src="/images/wechat-icon.png" mode="aspectFit"></image>
+          <text>微信一键登录</text>
+        </button>
+        
+        <button 
+          class="profile-login-btn" 
+          bindtap="onGetUserProfile"
+          loading="{{loading}}"
+        >
+          <image class="profile-icon" src="/images/profile-icon.png" mode="aspectFit"></image>
+          <text>获取用户信息</text>
+        </button>
+      </view>
+      
+      <!-- 用户协议 -->
+      <view class="agreement">
+        <checkbox-group bindchange="onAgreementChange">
+          <label class="agreement-item">
+            <checkbox value="agree" checked="{{agreed}}" />
+            <text class="agreement-text">
+              我已阅读并同意
+              <text class="link" bindtap="showUserAgreement">《用户协议》</text>
+              和
+              <text class="link" bindtap="showPrivacyPolicy">《隐私政策》</text>
+            </text>
+          </label>
+        </checkbox-group>
+      </view>
+    </view>
+    
+    <!-- 功能预览 -->
+    <view class="features">
+      <text class="features-title">登录后可享受</text>
+      <view class="features-list">
+        <view class="feature-item">
+          <image class="feature-icon" src="/images/feature-walk.png" mode="aspectFit"></image>
+          <text>发布遛狗需求</text>
+        </view>
+        <view class="feature-item">
+          <image class="feature-icon" src="/images/feature-chat.png" mode="aspectFit"></image>
+          <text>宠物交友聊天</text>
+        </view>
+        <view class="feature-item">
+          <image class="feature-icon" src="/images/feature-shop.png" mode="aspectFit"></image>
+          <text>宠物商城购物</text>
+        </view>
+        <view class="feature-item">
+          <image class="feature-icon" src="/images/feature-topic.png" mode="aspectFit"></image>
+          <text>话题讨论分享</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view> 

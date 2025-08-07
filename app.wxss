@@ -1,0 +1,491 @@
+/**app.wxss**/
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 200rpx 0;
+  box-sizing: border-box;
+}
+
+/* 全局样式 */
+page {
+  background-color: #f8f8f8;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+}
+
+/* 通用样式 */
+.flex {
+  display: flex;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+/* 颜色 */
+.primary-color {
+  color: #4CAF50;
+}
+
+.primary-bg {
+  background-color: #4CAF50;
+}
+
+.secondary-color {
+  color: #FF9800;
+}
+
+.secondary-bg {
+  background-color: #FF9800;
+}
+
+.text-gray {
+  color: #999;
+}
+
+.text-light-gray {
+  color: #ccc;
+}
+
+.bg-white {
+  background-color: #fff;
+}
+
+/* 间距 */
+.mt-10 {
+  margin-top: 10rpx;
+}
+
+.mt-20 {
+  margin-top: 20rpx;
+}
+
+.mt-30 {
+  margin-top: 30rpx;
+}
+
+.mb-10 {
+  margin-bottom: 10rpx;
+}
+
+.mb-20 {
+  margin-bottom: 20rpx;
+}
+
+.mb-30 {
+  margin-bottom: 30rpx;
+}
+
+.ml-10 {
+  margin-left: 10rpx;
+}
+
+.ml-20 {
+  margin-left: 20rpx;
+}
+
+.mr-10 {
+  margin-right: 10rpx;
+}
+
+.mr-20 {
+  margin-right: 20rpx;
+}
+
+.p-10 {
+  padding: 10rpx;
+}
+
+.p-20 {
+  padding: 20rpx;
+}
+
+.p-30 {
+  padding: 30rpx;
+}
+
+/* 卡片样式 */
+.card {
+  background: #fff;
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.1);
+  margin: 20rpx;
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.card-body {
+  padding: 30rpx;
+}
+
+.card-footer {
+  padding: 20rpx 30rpx;
+  border-top: 1rpx solid #f0f0f0;
+  background: #fafafa;
+}
+
+/* 按钮样式 */
+.btn {
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  padding: 20rpx 40rpx;
+  border: none;
+  outline: none;
+}
+
+.btn-primary {
+  background: #4CAF50;
+  color: #fff;
+}
+
+.btn-secondary {
+  background: #FF9800;
+  color: #fff;
+}
+
+.btn-outline {
+  background: transparent;
+  color: #4CAF50;
+  border: 2rpx solid #4CAF50;
+}
+
+/* 头像样式 */
+.avatar {
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.avatar-small {
+  width: 60rpx;
+  height: 60rpx;
+}
+
+.avatar-medium {
+  width: 80rpx;
+  height: 80rpx;
+}
+
+.avatar-large {
+  width: 120rpx;
+  height: 120rpx;
+}
+
+/* 标签样式 */
+.tag {
+  display: inline-block;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  margin-right: 10rpx;
+}
+
+.tag-primary {
+  background: #E8F5E8;
+  color: #4CAF50;
+}
+
+.tag-secondary {
+  background: #FFF3E0;
+  color: #FF9800;
+}
+
+.tag-gray {
+  background: #F5F5F5;
+  color: #999;
+}
+
+/* 分割线 */
+.divider {
+  height: 1rpx;
+  background: #f0f0f0;
+  margin: 20rpx 0;
+}
+
+/* 空状态 */
+.empty {
+  text-align: center;
+  padding: 100rpx 0;
+  color: #999;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  color: #ccc;
+  margin-bottom: 20rpx;
+}
+
+/* 加载状态 */
+.loading {
+  text-align: center;
+  padding: 40rpx;
+  color: #999;
+}
+
+/* 宠物卡片 */
+.pet-card {
+  background: #fff;
+  border-radius: 12rpx;
+  margin: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.pet-card-image {
+  width: 100%;
+  height: 300rpx;
+  background-size: cover;
+  background-position: center;
+}
+
+.pet-card-content {
+  padding: 20rpx;
+}
+
+.pet-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.pet-info {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+}
+
+.pet-tags {
+  margin-top: 10rpx;
+}
+
+/* 遛狗卡片 */
+.walk-card {
+  background: #fff;
+  border-radius: 12rpx;
+  margin: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.walk-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.walk-user-info {
+  flex: 1;
+  margin-left: 20rpx;
+}
+
+.walk-username {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.walk-location {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 5rpx;
+}
+
+.walk-content {
+  margin-bottom: 20rpx;
+}
+
+.walk-description {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.6;
+}
+
+.walk-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.walk-price {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #FF9800;
+}
+
+.walk-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 商品卡片 */
+.product-card {
+  background: #fff;
+  border-radius: 12rpx;
+  margin: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.product-image {
+  width: 100%;
+  height: 300rpx;
+  background-size: cover;
+  background-position: center;
+}
+
+.product-content {
+  padding: 20rpx;
+}
+
+.product-name {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 10rpx;
+  line-height: 1.4;
+}
+
+.product-price {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #FF5722;
+}
+
+.product-original-price {
+  font-size: 24rpx;
+  color: #999;
+  text-decoration: line-through;
+  margin-left: 10rpx;
+}
+
+/* 话题卡片 */
+.topic-card {
+  background: #fff;
+  border-radius: 12rpx;
+  margin: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.topic-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.topic-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.topic-content {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 20rpx;
+}
+
+.topic-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.topic-stats {
+  display: flex;
+  align-items: center;
+}
+
+.topic-stat {
+  margin-right: 30rpx;
+  display: flex;
+  align-items: center;
+}
+
+.topic-stat-icon {
+  margin-right: 8rpx;
+}
+
+/* 视频卡片 */
+.video-card {
+  background: #fff;
+  border-radius: 12rpx;
+  margin: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.video-container {
+  position: relative;
+  width: 100%;
+  height: 400rpx;
+  background: #000;
+}
+
+.video-content {
+  padding: 20rpx;
+}
+
+.video-title {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.video-author {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 响应式 */
+@media (max-width: 750rpx) {
+  .card {
+    margin: 10rpx;
+  }
+  
+  .pet-card,
+  .walk-card,
+  .product-card,
+  .topic-card,
+  .video-card {
+    margin: 10rpx;
+  }
+} 

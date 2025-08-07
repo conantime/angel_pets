@@ -1,0 +1,80 @@
+<!--pages/pet-detail/pet-detail.wxml-->
+<view class="container">
+  <!-- 宠物信息 -->
+  <view class="pet-info" wx:if="{{petInfo}}">
+    <view class="pet-header">
+      <swiper class="pet-images" indicator-dots="{{true}}" autoplay="{{true}}">
+        <swiper-item wx:for="{{petInfo.images}}" wx:key="*this">
+          <image src="{{item}}" mode="aspectFill" class="pet-image" />
+        </swiper-item>
+      </swiper>
+      
+      <view class="pet-basic-info">
+        <view class="pet-name-section">
+          <text class="pet-name">{{petInfo.name}}</text>
+          <view class="pet-status {{petInfo.status === 'available' ? 'available' : 'unavailable'}}">
+            {{petInfo.status === 'available' ? '可交友' : '暂不可交友'}}
+          </view>
+        </view>
+        
+        <view class="pet-details">
+          <view class="pet-detail-item">
+            <text class="label">品种：</text>
+            <text class="value">{{petInfo.breed}}</text>
+          </view>
+          <view class="pet-detail-item">
+            <text class="label">年龄：</text>
+            <text class="value">{{petInfo.age}}岁</text>
+          </view>
+          <view class="pet-detail-item">
+            <text class="label">性别：</text>
+            <text class="value">{{petInfo.gender === 'male' ? '公' : '母'}}</text>
+          </view>
+          <view class="pet-detail-item">
+            <text class="label">体重：</text>
+            <text class="value">{{petInfo.weight}}kg</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <view class="pet-description">
+      <text class="description-title">宠物介绍</text>
+      <text class="description-text">{{petInfo.description}}</text>
+    </view>
+    
+    <view class="pet-tags">
+      <text class="tags-title">标签</text>
+      <view class="tags-list">
+        <text class="tag tag-primary" wx:for="{{petInfo.tags}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+    
+    <view class="owner-info">
+      <text class="owner-title">主人信息</text>
+      <view class="owner-card">
+        <image class="avatar avatar-medium" src="{{petInfo.owner.avatar}}" />
+        <view class="owner-details">
+          <text class="owner-name">{{petInfo.owner.nickname}}</text>
+          <text class="owner-location">{{petInfo.owner.location}}</text>
+        </view>
+        <view class="owner-actions">
+          <button class="btn btn-primary" bindtap="onContactOwner">联系主人</button>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <van-loading size="24px">加载中...</van-loading>
+  </view>
+  
+  <!-- 错误状态 -->
+  <view class="error" wx:if="{{error}}">
+    <view class="error-icon">😢</view>
+    <text>加载失败</text>
+    <text class="error-desc">{{error}}</text>
+    <button class="btn btn-primary" bindtap="retryLoad">重新加载</button>
+  </view>
+</view>

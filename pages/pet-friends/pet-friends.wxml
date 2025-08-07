@@ -1,0 +1,178 @@
+<!--pages/pet-friends/pet-friends.wxml-->
+<view class="container">
+  <!-- 顶部搜索和筛选 -->
+  <view class="header">
+    <view class="search-section">
+      <view class="search-input">
+        <van-icon name="search" size="16" color="#999" />
+        <input placeholder="搜索宠物或主人" bindinput="onSearchInput" />
+      </view>
+      <view class="filter-btn" bindtap="showFilter">
+        <van-icon name="filter-o" size="20" color="#666" />
+      </view>
+    </view>
+    
+    <!-- 筛选标签 -->
+    <view class="filter-tags" wx:if="{{activeFilters.length > 0}}">
+      <view class="tag-item" wx:for="{{activeFilters}}" wx:key="key">
+        <text>{{item.label}}</text>
+        <van-icon name="cross" size="12" bindtap="removeFilter" data-key="{{item.key}}" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 宠物列表 -->
+  <view class="pet-list">
+    <view class="pet-item" wx:for="{{petList}}" wx:key="id" bindtap="onPetTap" data-item="{{item}}">
+      <view class="pet-card">
+        <view class="pet-images">
+          <swiper class="pet-swiper" indicator-dots="{{true}}" autoplay="{{false}}">
+            <swiper-item wx:for="{{item.images}}" wx:key="*this">
+              <image src="{{item}}" mode="aspectFill" class="pet-image" />
+            </swiper-item>
+          </swiper>
+          <view class="pet-status" wx:if="{{item.status}}">
+            <text class="status-text">{{item.status}}</text>
+          </view>
+        </view>
+        
+        <view class="pet-content">
+          <view class="pet-header">
+            <view class="pet-info">
+              <text class="pet-name">{{item.name}}</text>
+              <view class="pet-basic">
+                <text class="pet-breed">{{item.breed}}</text>
+                <text class="pet-age">{{item.age}}岁</text>
+                <text class="pet-gender">{{item.gender === 'male' ? '公' : '母'}}</text>
+              </view>
+            </view>
+            <view class="pet-distance">
+              <van-icon name="location-o" size="14" color="#999" />
+              <text>{{item.distance}}km</text>
+            </view>
+          </view>
+          
+          <view class="pet-description">
+            <text>{{item.description}}</text>
+          </view>
+          
+          <view class="pet-tags">
+            <text class="tag tag-primary" wx:for="{{item.tags}}" wx:key="*this">{{item}}</text>
+          </view>
+          
+          <view class="pet-owner">
+            <image class="avatar avatar-small" src="{{item.owner.avatar}}" />
+            <view class="owner-info">
+              <text class="owner-name">{{item.owner.nickname}}</text>
+              <view class="owner-rating">
+                <van-icon name="star" size="12" color="#FF9800" wx:for="{{item.owner.rating}}" wx:key="*this" />
+                <text class="rating-text">{{item.owner.rating}}分</text>
+              </view>
+            </view>
+          </view>
+          
+          <view class="pet-footer">
+            <view class="pet-actions">
+              <view class="action-btn" bindtap="onLike" data-item="{{item}}">
+                <van-icon name="{{item.isLiked ? 'like' : 'like-o'}}" size="16" color="{{item.isLiked ? '#FF5722' : '#999'}}" />
+                <text>{{item.likes}}</text>
+              </view>
+              <view class="action-btn" bindtap="onContact" data-item="{{item}}">
+                <van-icon name="chat-o" size="16" color="#4CAF50" />
+                <text>联系</text>
+              </view>
+              <view class="action-btn" bindtap="onShare" data-item="{{item}}">
+                <van-icon name="share-o" size="16" color="#2196F3" />
+                <text>分享</text>
+              </view>
+            </view>
+            <text class="pet-time">{{item.createTime}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{petList.length === 0 && !loading}}">
+    <view class="empty-icon">🐾</view>
+    <text>暂无宠物信息</text>
+    <text class="empty-desc">快来发布你的宠物信息吧！</text>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <van-loading size="24px">加载中...</van-loading>
+  </view>
+
+  <!-- 筛选弹窗 -->
+  <van-popup show="{{showFilterPopup}}" position="bottom" bind:close="hideFilter">
+    <view class="filter-popup">
+      <view class="filter-header">
+        <text class="filter-title">筛选条件</text>
+        <view class="filter-actions">
+          <text class="filter-reset" bindtap="resetFilter">重置</text>
+          <text class="filter-confirm" bindtap="confirmFilter">确定</text>
+        </view>
+      </view>
+      
+      <view class="filter-content">
+        <!-- 距离范围 -->
+        <view class="filter-section">
+          <text class="filter-label">距离范围</text>
+          <view class="distance-options">
+            <text class="distance-option {{filterForm.distance === 1 ? 'active' : ''}}" bindtap="selectDistance" data-distance="1">1km内</text>
+            <text class="distance-option {{filterForm.distance === 3 ? 'active' : ''}}" bindtap="selectDistance" data-distance="3">3km内</text>
+            <text class="distance-option {{filterForm.distance === 5 ? 'active' : ''}}" bindtap="selectDistance" data-distance="5">5km内</text>
+            <text class="distance-option {{filterForm.distance === 10 ? 'active' : ''}}" bindtap="selectDistance" data-distance="10">10km内</text>
+          </view>
+        </view>
+        
+        <!-- 宠物类型 -->
+        <view class="filter-section">
+          <text class="filter-label">宠物类型</text>
+          <view class="pet-type-options">
+            <text class="pet-type-option {{filterForm.petTypes.includes(item) ? 'active' : ''}}" 
+                  wx:for="{{petTypes}}" wx:key="*this" 
+                  bindtap="togglePetType" data-type="{{item}}">
+              {{item}}
+            </text>
+          </view>
+        </view>
+        
+        <!-- 宠物性别 -->
+        <view class="filter-section">
+          <text class="filter-label">宠物性别</text>
+          <view class="gender-options">
+            <text class="gender-option {{filterForm.gender === 'male' ? 'active' : ''}}" bindtap="selectGender" data-gender="male">公</text>
+            <text class="gender-option {{filterForm.gender === 'female' ? 'active' : ''}}" bindtap="selectGender" data-gender="female">母</text>
+            <text class="gender-option {{filterForm.gender === '' ? 'active' : ''}}" bindtap="selectGender" data-gender="">不限</text>
+          </view>
+        </view>
+        
+        <!-- 年龄范围 -->
+        <view class="filter-section">
+          <text class="filter-label">年龄范围</text>
+          <view class="age-options">
+            <text class="age-option {{filterForm.ageRange === '0-1' ? 'active' : ''}}" bindtap="selectAgeRange" data-range="0-1">1岁以下</text>
+            <text class="age-option {{filterForm.ageRange === '1-3' ? 'active' : ''}}" bindtap="selectAgeRange" data-range="1-3">1-3岁</text>
+            <text class="age-option {{filterForm.ageRange === '3-7' ? 'active' : ''}}" bindtap="selectAgeRange" data-range="3-7">3-7岁</text>
+            <text class="age-option {{filterForm.ageRange === '7+' ? 'active' : ''}}" bindtap="selectAgeRange" data-range="7+">7岁以上</text>
+          </view>
+        </view>
+        
+        <!-- 交友目的 -->
+        <view class="filter-section">
+          <text class="filter-label">交友目的</text>
+          <view class="purpose-options">
+            <text class="purpose-option {{filterForm.purposes.includes(item) ? 'active' : ''}}" 
+                  wx:for="{{purposes}}" wx:key="*this" 
+                  bindtap="togglePurpose" data-purpose="{{item}}">
+              {{item}}
+            </text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </van-popup>
+</view> 
