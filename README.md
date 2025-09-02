@@ -215,8 +215,7 @@ MIT License
 
 ## 联系方式
 
-- 邮箱: your-email@example.com
-- 微信: your-wechat-id
+- 邮箱: wzh.canon@gmail.com/794384611@qq.com
 
 ## 更新日志
 
