@@ -8,6 +8,7 @@
 
 /* 用户信息头部 */
 .user-header {
+  width: 80%;
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10rpx);
   padding: 30rpx;
@@ -21,9 +22,9 @@
 }
 
 .user-info {
+  width: 100%;
   display: flex;
   align-items: center;
-  flex: 1;
 }
 
 .user-avatar {
@@ -54,6 +55,7 @@
 .user-actions {
   display: flex;
   gap: 20rpx;
+  width: 80%;
 }
 
 .action-btn {
@@ -73,6 +75,7 @@
   margin-bottom: 20rpx;
   display: flex;
   justify-content: space-around;
+  width: 80%;
 }
 
 .stat-item {
@@ -96,6 +99,7 @@
 
 /* 功能菜单 */
 .menu-section {
+  width: 90%;
   margin-bottom: 20rpx;
 }
 
