@@ -1,6 +1,6 @@
 // pages/order/order.js
 const app = getApp()
-import { checkLoginAndRedirect } from '../../utils/auth.js'
+const auth = require('../../utils/auth.js')
 
 Page({
   data: {
@@ -8,11 +8,6 @@ Page({
   },
 
   onLoad() {
-    // 检查登录状态
-    if (!checkLoginAndRedirect('/pages/order/order')) {
-      return
-    }
-    
     this.loadOrderList()
   },
 
@@ -22,6 +17,17 @@ Page({
 
   // 加载订单列表
   loadOrderList() {
+    // 检查登录状态
+    if (!app.checkLoginStatus()) {
+      this.setData({
+        orderList: [],
+        needLogin: true
+      })
+      return
+    }
+    
+    this.setData({ needLogin: false })
+    
     app.request({
       url: '/api/orders/list',
       method: 'GET'
@@ -80,6 +86,13 @@ Page({
     const item = e.currentTarget.dataset.item
     wx.navigateTo({
       url: `/pages/order/detail?id=${item.id}`
+    })
+  },
+
+  // 前往登录
+  goToLogin() {
+    wx.navigateTo({
+      url: '/pages/login/login'
     })
   },
 

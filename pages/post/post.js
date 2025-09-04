@@ -1,6 +1,6 @@
 // pages/post/post.js
 const app = getApp()
-import { checkLoginAndRedirect } from '../../utils/auth.js'
+const auth = require('../../utils/auth.js')
 
 Page({
   data: {
@@ -28,11 +28,6 @@ Page({
   },
 
   onLoad(options) {
-    // 检查登录状态
-    if (!checkLoginAndRedirect('/pages/post/post')) {
-      return
-    }
-    
     const { type } = options
     if (type) {
       this.setData({ postType: type })
@@ -191,6 +186,22 @@ Page({
 
   // 提交表单
   onSubmit() {
+    // 检查登录状态
+    if (!app.checkLoginStatus()) {
+      wx.showModal({
+        title: '需要登录',
+        content: '发布内容需要先登录，是否前往登录？',
+        success: (res) => {
+          if (res.confirm) {
+            wx.navigateTo({
+              url: '/pages/login/login'
+            })
+          }
+        }
+      })
+      return
+    }
+    
     if (!this.validateForm()) return
     
     this.setData({ submitting: true })

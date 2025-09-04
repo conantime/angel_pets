@@ -2,16 +2,19 @@
 
 .container {
   padding: 0;
-  background: #f8f8f8;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
 }
 
 /* 头部搜索和筛选 */
 .header {
-  background: #fff;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10rpx);
   padding: 20rpx 30rpx;
   position: sticky;
   top: 0;
   z-index: 100;
+  box-shadow: 0 2rpx 20rpx rgba(0, 0, 0, 0.1);
 }
 
 .search-section {
@@ -24,9 +27,17 @@
   flex: 1;
   display: flex;
   align-items: center;
-  background: #f5f5f5;
+  background: rgba(255, 255, 255, 0.8);
   border-radius: 25rpx;
   padding: 15rpx 20rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4rpx 15rpx rgba(0, 0, 0, 0.1);
+}
+
+.search-icon {
+  font-size: 28rpx;
+  color: #999;
+  margin-right: 10rpx;
 }
 
 .search-input input {
@@ -43,6 +54,33 @@
   justify-content: center;
   background: #f5f5f5;
   border-radius: 50%;
+}
+
+.filter-icon {
+  font-size: 28rpx;
+  color: #666;
+}
+
+/* 服务类型选择 */
+.service-types {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 20rpx;
+}
+
+.service-type-item {
+  padding: 10rpx 20rpx;
+  background: #f5f5f5;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  color: #666;
+  text-align: center;
+  min-width: 120rpx;
+}
+
+.service-type-item.active {
+  background: #4CAF50;
+  color: #fff;
 }
 
 /* 筛选标签 */
@@ -81,6 +119,10 @@
   z-index: 99;
 }
 
+.plus-icon {
+  font-size: 24rpx;
+}
+
 /* 遛狗列表 */
 .walk-list {
   padding: 20rpx;
@@ -91,16 +133,49 @@
 }
 
 .walk-card {
-  background: #fff;
-  border-radius: 12rpx;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10rpx);
+  border-radius: 20rpx;
   padding: 30rpx;
-  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.15);
+  border: 1rpx solid rgba(255, 255, 255, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.walk-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4rpx;
+  background: linear-gradient(90deg, #4CAF50, #FF9800);
 }
 
 .walk-header {
   display: flex;
   align-items: center;
   margin-bottom: 20rpx;
+}
+
+/* 服务类型标签 */
+.service-type-tag {
+  position: absolute;
+  top: 20rpx;
+  right: 20rpx;
+  padding: 6rpx 12rpx;
+  border-radius: 12rpx;
+  font-size: 20rpx;
+  color: #fff;
+}
+
+.service-type-tag.walk {
+  background: #4CAF50;
+}
+
+.service-type-tag.feed {
+  background: #FF9800;
 }
 
 .walk-user-info {
@@ -119,6 +194,11 @@
   display: flex;
   align-items: center;
   margin-top: 5rpx;
+}
+
+.star-icon {
+  font-size: 20rpx;
+  margin-right: 5rpx;
 }
 
 .rating-text {
@@ -173,6 +253,10 @@
   color: #666;
 }
 
+.info-icon {
+  font-size: 24rpx;
+}
+
 .walk-footer {
   display: flex;
   justify-content: space-between;
@@ -199,6 +283,10 @@
   color: #666;
 }
 
+.action-icon {
+  font-size: 20rpx;
+}
+
 .walk-time {
   font-size: 24rpx;
   color: #999;
@@ -207,11 +295,32 @@
 
 /* 筛选弹窗 */
 .filter-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.filter-popup.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.filter-content {
   background: #fff;
   border-radius: 20rpx 20rpx 0 0;
   padding: 30rpx;
   max-height: 80vh;
   overflow-y: auto;
+  width: 100%;
 }
 
 .filter-header {
@@ -360,6 +469,17 @@
   color: #ccc;
   margin-top: 10rpx;
   display: block;
+}
+
+/* 加载状态 */
+.loading {
+  text-align: center;
+  padding: 40rpx 0;
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #999;
 }
 
 /* 加载状态 */

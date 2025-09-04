@@ -3,7 +3,7 @@
   <!-- 顶部搜索栏 -->
   <view class="search-bar">
     <view class="search-input">
-      <van-icon name="search" size="16" color="#999" />
+      <text class="search-icon">🔍</text>
       <input placeholder="搜索宠物、话题、用户" bindinput="onSearchInput" />
     </view>
   </view>
@@ -22,7 +22,7 @@
     <view class="nav-grid">
       <view class="nav-item" wx:for="{{navItems}}" wx:key="id" bindtap="onNavTap" data-item="{{item}}">
         <view class="nav-icon {{item.iconClass}}">
-          <van-icon name="{{item.icon}}" size="24" color="{{item.color}}" />
+          <text class="nav-icon-text">{{item.icon}}</text>
         </view>
         <text class="nav-text">{{item.text}}</text>
       </view>
@@ -32,7 +32,7 @@
   <!-- 附近遛狗 -->
   <view class="section">
     <view class="section-header">
-      <text class="section-title">附近遛狗</text>
+      <text class="section-title">附近宠物互助</text>
       <text class="section-more" bindtap="navigateToWalkDog">查看更多</text>
     </view>
     <view class="walk-list">
@@ -83,15 +83,15 @@
           <view class="topic-footer">
             <view class="topic-stats">
               <view class="topic-stat">
-                <van-icon name="like-o" size="14" class="topic-stat-icon" />
+                <text class="topic-stat-icon">👍</text>
                 <text>{{item.likes}}</text>
               </view>
               <view class="topic-stat">
-                <van-icon name="comment-o" size="14" class="topic-stat-icon" />
+                <text class="topic-stat-icon">💬</text>
                 <text>{{item.comments}}</text>
               </view>
               <view class="topic-stat">
-                <van-icon name="share-o" size="14" class="topic-stat-icon" />
+                <text class="topic-stat-icon">📤</text>
                 <text>{{item.shares}}</text>
               </view>
             </view>
@@ -135,7 +135,7 @@
           <view class="video-container">
             <image class="video-cover" src="{{item.cover}}" mode="aspectFill" />
             <view class="video-play-icon">
-              <van-icon name="play-circle-o" size="40" color="#fff" />
+              <text class="play-icon">▶️</text>
             </view>
           </view>
           <view class="video-content">

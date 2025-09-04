@@ -4,11 +4,22 @@
   <view class="header">
     <view class="search-section">
       <view class="search-input">
-        <van-icon name="search" size="16" color="#999" />
-        <input placeholder="搜索遛狗服务" bindinput="onSearchInput" />
+        <text class="search-icon">🔍</text>
+        <input placeholder="搜索宠物互助服务" bindinput="onSearchInput" />
       </view>
       <view class="filter-btn" bindtap="showFilter">
-        <van-icon name="filter-o" size="20" color="#666" />
+        <text class="filter-icon">⚙️</text>
+      </view>
+    </view>
+    
+    <!-- 服务类型选择 -->
+    <view class="service-types">
+      <view class="service-type-item {{filterForm.serviceType === item.value ? 'active' : ''}}" 
+            wx:for="{{serviceTypes}}" 
+            wx:key="value" 
+            bindtap="selectServiceType" 
+            data-type="{{item.value}}">
+        <text>{{item.label}}</text>
       </view>
     </view>
     
@@ -23,8 +34,8 @@
 
   <!-- 发布按钮 -->
   <view class="publish-btn" bindtap="navigateToPublish">
-    <van-icon name="plus" size="20" color="#fff" />
-    <text>发布遛狗需求</text>
+    <text class="plus-icon">➕</text>
+    <text>发布互助需求</text>
   </view>
 
   <!-- 遛狗列表 -->
@@ -36,11 +47,16 @@
           <view class="walk-user-info">
             <text class="walk-username">{{item.user.nickname}}</text>
             <view class="walk-rating">
-              <van-icon name="star" size="12" color="#FF9800" wx:for="{{item.user.rating}}" wx:key="*this" />
+              <text class="star-icon">⭐</text>
               <text class="rating-text">{{item.user.rating}}分</text>
             </view>
           </view>
           <view class="walk-price">¥{{item.price}}</view>
+        </view>
+        
+        <!-- 服务类型标识 -->
+        <view class="service-type-tag {{item.serviceType}}">
+          <text>{{item.serviceType === 'walk' ? '遛狗服务' : '上门喂猫'}}</text>
         </view>
         
         <view class="walk-content">
@@ -52,15 +68,15 @@
         
         <view class="walk-info">
           <view class="info-item">
-            <van-icon name="location-o" size="14" color="#999" />
+            <text class="info-icon">📍</text>
             <text>{{item.location}}</text>
           </view>
           <view class="info-item">
-            <van-icon name="clock-o" size="14" color="#999" />
+            <text class="info-icon">⏰</text>
             <text>{{item.duration}}</text>
           </view>
           <view class="info-item">
-            <van-icon name="calendar-o" size="14" color="#999" />
+            <text class="info-icon">📅</text>
             <text>{{item.availableTime}}</text>
           </view>
         </view>
@@ -71,11 +87,11 @@
           </view>
           <view class="walk-actions">
             <view class="action-btn" bindtap="onContact" data-item="{{item}}">
-              <van-icon name="chat-o" size="16" color="#4CAF50" />
+              <text class="action-icon">💬</text>
               <text>联系</text>
             </view>
             <view class="action-btn" bindtap="onLike" data-item="{{item}}">
-              <van-icon name="{{item.isLiked ? 'like' : 'like-o'}}" size="16" color="{{item.isLiked ? '#FF5722' : '#999'}}" />
+              <text class="action-icon">{{item.isLiked ? '❤️' : '🤍'}}</text>
               <text>{{item.likes}}</text>
             </view>
           </view>
@@ -88,19 +104,19 @@
 
   <!-- 空状态 -->
   <view class="empty" wx:if="{{walkList.length === 0 && !loading}}">
-    <view class="empty-icon">🐕</view>
-    <text>暂无遛狗服务</text>
-    <text class="empty-desc">快来发布第一个遛狗需求吧！</text>
+    <view class="empty-icon">🐾</view>
+    <text>暂无互助服务</text>
+    <text class="empty-desc">快来发布第一个互助需求吧！</text>
   </view>
 
   <!-- 加载状态 -->
   <view class="loading" wx:if="{{loading}}">
-    <van-loading size="24px">加载中...</van-loading>
+    <text class="loading-text">加载中...</text>
   </view>
 
   <!-- 筛选弹窗 -->
-  <van-popup show="{{showFilterPopup}}" position="bottom" bind:close="hideFilter">
-    <view class="filter-popup">
+  <view class="filter-popup {{showFilterPopup ? 'show' : ''}}" bindtap="hideFilter">
+    <view class="filter-content" catchtap="">
       <view class="filter-header">
         <text class="filter-title">筛选条件</text>
         <view class="filter-actions">
@@ -156,5 +172,5 @@
         </view>
       </view>
     </view>
-  </van-popup>
+  </view>
 </view> 

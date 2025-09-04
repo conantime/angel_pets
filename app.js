@@ -6,11 +6,8 @@ App({
     logs.unshift(Date.now())
     wx.setStorageSync('logs', logs)
 
-    // 初始化登录
+    // 初始化登录（不强制跳转）
     this.initLogin()
-    
-    // 检查登录状态并跳转
-    this.checkLoginAndRedirect()
   },
 
   onShow() {
@@ -69,8 +66,12 @@ App({
       // 验证token是否有效
       this.validateToken(token)
     } else {
-      // 没有登录信息，执行微信登录
-      this.wxLogin()
+      // 没有登录信息，设置为未登录状态
+      this.globalData.user = {
+        ...this.globalData.user,
+        isLoggedIn: false
+      }
+      this.globalData.userInfo = null
     }
   },
 
@@ -207,16 +208,17 @@ App({
     }
   },
 
-  // 检查登录状态并跳转
-  checkLoginAndRedirect() {
+  // 检查登录状态并跳转（可选）
+  checkLoginAndRedirect(forceRedirect = false) {
     const isLoggedIn = this.checkLoginStatus()
     
-    if (!isLoggedIn) {
-      // 未登录，跳转到登录页
-      wx.reLaunch({
+    if (!isLoggedIn && forceRedirect) {
+      // 只有在强制跳转时才跳转到登录页
+      wx.navigateTo({
         url: '/pages/login/login'
       })
     }
+    return isLoggedIn
   },
 
   // 获取用户位置

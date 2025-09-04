@@ -1,6 +1,6 @@
 // pages/chat/chat.js
 const app = getApp()
-import { checkLoginAndRedirect } from '../../utils/auth.js'
+const auth = require('../../utils/auth.js')
 
 Page({
   data: {
@@ -8,11 +8,6 @@ Page({
   },
 
   onLoad() {
-    // 检查登录状态
-    if (!checkLoginAndRedirect('/pages/chat/chat')) {
-      return
-    }
-    
     this.loadChatList()
   },
 
@@ -65,6 +60,22 @@ Page({
 
   // 聊天点击
   onChatTap(e) {
+    // 检查登录状态
+    if (!app.checkLoginStatus()) {
+      wx.showModal({
+        title: '需要登录',
+        content: '聊天功能需要先登录，是否前往登录？',
+        success: (res) => {
+          if (res.confirm) {
+            wx.navigateTo({
+              url: '/pages/login/login'
+            })
+          }
+        }
+      })
+      return
+    }
+    
     const item = e.currentTarget.dataset.item
     wx.navigateTo({
       url: `/pages/chat/detail?id=${item.id}&name=${item.name}`

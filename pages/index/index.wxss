@@ -2,24 +2,34 @@
 
 .container {
   padding: 0;
-  background: #f8f8f8;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
 }
 
 /* 搜索栏 */
 .search-bar {
-  background: #fff;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10rpx);
   padding: 20rpx 30rpx;
   position: sticky;
   top: 0;
   z-index: 100;
+  box-shadow: 0 2rpx 20rpx rgba(0, 0, 0, 0.1);
 }
 
 .search-input {
   display: flex;
   align-items: center;
-  background: #f5f5f5;
+  background: rgba(255, 255, 255, 0.8);
   border-radius: 25rpx;
   padding: 15rpx 20rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4rpx 15rpx rgba(0, 0, 0, 0.1);
+}
+
+.search-icon {
+  font-size: 28rpx;
+  color: #999;
 }
 
 .search-input input {
@@ -31,6 +41,9 @@
 /* 轮播图 */
 .banner-section {
   margin: 20rpx;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.15);
 }
 
 .banner-swiper {
@@ -46,10 +59,13 @@
 
 /* 功能导航 */
 .nav-section {
-  background: #fff;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10rpx);
   margin: 20rpx;
-  border-radius: 12rpx;
+  border-radius: 20rpx;
   padding: 30rpx;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.1);
+  border: 1rpx solid rgba(255, 255, 255, 0.3);
 }
 
 .nav-grid {
@@ -73,6 +89,16 @@
   justify-content: center;
   margin: 0 auto 15rpx;
   background: #f8f8f8;
+  box-shadow: 0 4rpx 15rpx rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.nav-icon:active {
+  transform: scale(0.95);
+}
+
+.nav-icon-text {
+  font-size: 32rpx;
 }
 
 .nav-icon-walk {
@@ -103,6 +129,12 @@
 /* 内容区域 */
 .section {
   margin: 20rpx;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10rpx);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.1);
+  border: 1rpx solid rgba(255, 255, 255, 0.3);
 }
 
 .section-header {
@@ -123,7 +155,7 @@
   color: #4CAF50;
 }
 
-/* 遛狗列表 */
+/* 宠物互助列表 */
 .walk-list {
   display: flex;
   flex-direction: column;
@@ -282,6 +314,7 @@
 
 .topic-stat-icon {
   margin-right: 8rpx;
+  font-size: 24rpx;
 }
 
 /* 商品列表 */
@@ -377,6 +410,14 @@
   border-radius: 50%;
   width: 80rpx;
   height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.play-icon {
+  font-size: 32rpx;
+  color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;

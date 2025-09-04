@@ -1,7 +1,17 @@
 <!--pages/order/order.wxml-->
 <view class="container">
+  <!-- 未登录提示 -->
+  <view class="login-prompt" wx:if="{{needLogin}}">
+    <view class="prompt-content">
+      <text class="prompt-icon">🔒</text>
+      <text class="prompt-title">需要登录</text>
+      <text class="prompt-desc">查看订单需要先登录</text>
+      <button class="login-btn" bindtap="goToLogin">立即登录</button>
+    </view>
+  </view>
+  
   <!-- 订单列表 -->
-  <view class="order-list">
+  <view class="order-list" wx:else>
     <view class="order-item" wx:for="{{orderList}}" wx:key="id" bindtap="onOrderTap" data-item="{{item}}">
       <view class="order-card">
         <view class="order-header">

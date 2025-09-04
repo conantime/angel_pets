@@ -5,7 +5,7 @@ const app = getApp()
  * 检查登录状态
  * @returns {boolean} 是否已登录
  */
-export function checkLogin() {
+function checkLogin() {
   return app.checkLoginStatus()
 }
 
@@ -14,7 +14,7 @@ export function checkLogin() {
  * @param {string} redirectUrl 登录成功后跳转的页面
  * @returns {boolean} 是否已登录
  */
-export function checkLoginAndRedirect(redirectUrl = '/pages/index/index') {
+function checkLoginAndRedirect(redirectUrl = '/pages/index/index') {
   const isLoggedIn = checkLogin()
   
   if (!isLoggedIn) {
@@ -35,7 +35,7 @@ export function checkLoginAndRedirect(redirectUrl = '/pages/index/index') {
  * 获取用户信息
  * @returns {object} 用户信息
  */
-export function getUserInfo() {
+function getUserInfo() {
   return app.globalData.userInfo || {}
 }
 
@@ -43,7 +43,7 @@ export function getUserInfo() {
  * 获取用户ID
  * @returns {string|null} 用户ID
  */
-export function getUserId() {
+function getUserId() {
   const userInfo = getUserInfo()
   return userInfo.id || null
 }
@@ -53,7 +53,7 @@ export function getUserId() {
  * @param {string} permission 权限名称
  * @returns {boolean} 是否有权限
  */
-export function hasPermission(permission) {
+function hasPermission(permission) {
   const userInfo = getUserInfo()
   const permissions = userInfo.permissions || []
   return permissions.includes(permission)
@@ -62,7 +62,7 @@ export function hasPermission(permission) {
 /**
  * 登出
  */
-export function logout() {
+function logout() {
   app.logout()
   
   // 跳转到登录页
@@ -74,7 +74,7 @@ export function logout() {
 /**
  * 刷新登录状态
  */
-export function refreshLogin() {
+function refreshLogin() {
   return app.wxLogin()
 }
 
@@ -84,7 +84,7 @@ export function refreshLogin() {
  * @param {string} userInfoKey 用户信息在页面数据中的键名
  * @param {string} isLoggedInKey 登录状态在页面数据中的键名
  */
-export function updatePageLoginStatus(page, userInfoKey = 'userInfo', isLoggedInKey = 'isLoggedIn') {
+function updatePageLoginStatus(page, userInfoKey = 'userInfo', isLoggedInKey = 'isLoggedIn') {
   const isLoggedIn = checkLogin()
   const userInfo = getUserInfo()
   
@@ -94,4 +94,15 @@ export function updatePageLoginStatus(page, userInfoKey = 'userInfo', isLoggedIn
   })
   
   return isLoggedIn
+}
+
+module.exports = {
+  checkLogin,
+  checkLoginAndRedirect,
+  getUserInfo,
+  getUserId,
+  hasPermission,
+  logout,
+  refreshLogin,
+  updatePageLoginStatus
 } 

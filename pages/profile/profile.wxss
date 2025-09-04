@@ -2,17 +2,22 @@
 
 .container {
   padding: 0;
-  background: #f8f8f8;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
 }
 
 /* 用户信息头部 */
 .user-header {
-  background: #fff;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10rpx);
   padding: 30rpx;
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 20rpx;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.1);
+  border-radius: 0 0 20rpx 20rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.3);
 }
 
 .user-info {

@@ -45,7 +45,7 @@
           <view class="menu-icon">
             <van-icon name="location-o" size="20" color="#4CAF50" />
           </view>
-          <text class="menu-text">我的遛狗</text>
+          <text class="menu-text">我的互助</text>
           <van-icon name="arrow" size="16" color="#ccc" />
         </view>
         <view class="menu-item" bindtap="navigateToMyOrders">

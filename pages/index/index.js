@@ -13,7 +13,7 @@ Page({
       {
         id: 2,
         image: 'https://images.numberpets.com/banner2.jpg',
-        title: '找附近遛狗服务',
+        title: '找附近宠物互助',
         link: '/pages/walk-dog/walk-dog'
       },
       {
@@ -26,15 +26,15 @@ Page({
     navItems: [
       {
         id: 1,
-        icon: 'location-o',
-        text: '遛狗服务',
+        icon: '🐕',
+        text: '宠物互助',
         color: '#4CAF50',
         iconClass: 'nav-icon-walk',
         path: '/pages/walk-dog/walk-dog'
       },
       {
         id: 2,
-        icon: 'friends-o',
+        icon: '👥',
         text: '宠物交友',
         color: '#FF9800',
         iconClass: 'nav-icon-friends',
@@ -42,7 +42,7 @@ Page({
       },
       {
         id: 3,
-        icon: 'shop-o',
+        icon: '🛒',
         text: '宠物商城',
         color: '#FF5722',
         iconClass: 'nav-icon-shop',
@@ -50,7 +50,7 @@ Page({
       },
       {
         id: 4,
-        icon: 'chat-o',
+        icon: '💬',
         text: '话题讨论',
         color: '#2196F3',
         iconClass: 'nav-icon-topic',
@@ -100,7 +100,7 @@ Page({
     })
   },
 
-  // 加载附近遛狗数据
+  // 加载附近宠物互助数据
   loadNearbyWalks() {
     return app.request({
       url: '/api/walks/nearby',
@@ -115,7 +115,7 @@ Page({
         nearbyWalks: res.data || []
       })
     }).catch(err => {
-      console.error('加载附近遛狗失败', err)
+      console.error('加载附近宠物互助失败', err)
       // 使用模拟数据
       this.setData({
         nearbyWalks: [
@@ -316,7 +316,7 @@ Page({
     })
   },
 
-  // 遛狗项目点击
+  // 宠物互助项目点击
   onWalkTap(e) {
     const item = e.currentTarget.dataset.item
     wx.navigateTo({
@@ -348,7 +348,7 @@ Page({
     })
   },
 
-  // 导航到遛狗页面
+  // 导航到宠物互助页面
   navigateToWalkDog() {
     wx.switchTab({
       url: '/pages/walk-dog/walk-dog'

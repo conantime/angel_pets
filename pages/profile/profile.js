@@ -243,7 +243,7 @@ Page({
     })
   },
 
-  // 导航到我的遛狗
+  // 导航到我的宠物互助
   navigateToMyWalks() {
     if (!this.data.isLoggedIn) {
       this.showLoginTip()

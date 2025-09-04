@@ -5,6 +5,52 @@
   background: #f8f8f8;
 }
 
+/* 登录提示 */
+.login-prompt {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+}
+
+.prompt-content {
+  text-align: center;
+  padding: 60rpx 40rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.prompt-icon {
+  display: block;
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.prompt-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.prompt-desc {
+  display: block;
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 40rpx;
+}
+
+.login-btn {
+  background: #4CAF50;
+  color: #fff;
+  border: none;
+  border-radius: 25rpx;
+  padding: 20rpx 60rpx;
+  font-size: 28rpx;
+}
+
 .order-list {
   display: flex;
   flex-direction: column;

@@ -1,6 +1,5 @@
 {
   "pages": [
-    "pages/login/login",
     "pages/index/index",
     "pages/walk-dog/walk-dog",
     "pages/pet-friends/pet-friends",
@@ -11,7 +10,8 @@
     "pages/chat/chat",
     "pages/pet-detail/pet-detail",
     "pages/order/order",
-    "pages/post/post"
+    "pages/post/post",
+    "pages/login/login"
   ],
   "window": {
     "backgroundTextStyle": "light",
@@ -36,7 +36,7 @@
         "pagePath": "pages/walk-dog/walk-dog",
         "iconPath": "images/walk.png",
         "selectedIconPath": "images/walk-active.png",
-        "text": "遛狗"
+        "text": "宠物互助"
       },
       {
         "pagePath": "pages/pet-friends/pet-friends",
@@ -66,21 +66,6 @@
   "requiredPrivateInfos": [
     "getLocation"
   ],
-  "usingComponents": {
-    "van-button": "@vant/weapp/button/index",
-    "van-card": "@vant/weapp/card/index",
-    "van-cell": "@vant/weapp/cell/index",
-    "van-cell-group": "@vant/weapp/cell-group/index",
-    "van-field": "@vant/weapp/field/index",
-    "van-icon": "@vant/weapp/icon/index",
-    "van-image": "@vant/weapp/image/index",
-    "van-loading": "@vant/weapp/loading/index",
-    "van-nav-bar": "@vant/weapp/nav-bar/index",
-    "van-popup": "@vant/weapp/popup/index",
-    "van-tab": "@vant/weapp/tab/index",
-    "van-tabs": "@vant/weapp/tabs/index",
-    "van-tag": "@vant/weapp/tag/index",
-    "van-toast": "@vant/weapp/toast/index"
-  },
+  "usingComponents": {},
   "sitemapLocation": "sitemap.json"
 } 

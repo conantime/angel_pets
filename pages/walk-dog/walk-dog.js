@@ -13,10 +13,16 @@ Page({
       maxPrice: '',
       distance: 5,
       petTypes: [],
-      timeSlots: []
+      timeSlots: [],
+      serviceType: 'all' // all, walk, feed
     },
-    petTypes: ['金毛', '拉布拉多', '泰迪', '比熊', '哈士奇', '萨摩耶', '边牧', '德牧', '其他'],
+    petTypes: ['金毛', '拉布拉多', '泰迪', '比熊', '哈士奇', '萨摩耶', '边牧', '德牧', '英短', '美短', '布偶', '暹罗', '其他'],
     timeSlots: ['上午', '下午', '晚上', '全天'],
+    serviceTypes: [
+      { value: 'all', label: '全部服务' },
+      { value: 'walk', label: '遛狗服务' },
+      { value: 'feed', label: '上门喂猫' }
+    ],
     page: 1,
     hasMore: true
   },
@@ -110,7 +116,8 @@ Page({
             images: ['https://images.numberpets.com/dog1.jpg'],
             likes: 12,
             isLiked: false,
-            createTime: '2小时前'
+            createTime: '2小时前',
+            serviceType: 'walk'
           },
           {
             id: 2,
@@ -129,7 +136,8 @@ Page({
             images: ['https://images.numberpets.com/dog2.jpg'],
             likes: 8,
             isLiked: true,
-            createTime: '4小时前'
+            createTime: '4小时前',
+            serviceType: 'walk'
           },
           {
             id: 3,
@@ -148,7 +156,68 @@ Page({
             images: ['https://images.numberpets.com/dog3.jpg'],
             likes: 25,
             isLiked: false,
-            createTime: '6小时前'
+            createTime: '6小时前',
+            serviceType: 'walk'
+          },
+          {
+            id: 4,
+            user: {
+              id: 4,
+              nickname: '小张',
+              avatar: 'https://images.numberpets.com/avatar4.jpg',
+              rating: 4.7
+            },
+            description: '需要上门喂猫服务，我家英短很温顺，需要每天喂食和清理猫砂',
+            location: '朝阳区国贸',
+            price: 40,
+            duration: '30分钟',
+            availableTime: '每天上午',
+            tags: ['英短', '上门喂猫', '经验丰富', '长期合作'],
+            images: ['https://images.numberpets.com/cat1.jpg'],
+            likes: 15,
+            isLiked: false,
+            createTime: '1小时前',
+            serviceType: 'feed'
+          },
+          {
+            id: 5,
+            user: {
+              id: 5,
+              nickname: '小王',
+              avatar: 'https://images.numberpets.com/avatar5.jpg',
+              rating: 4.6
+            },
+            description: '寻找上门喂猫伙伴，可以一起照顾猫咪，我家布偶很可爱',
+            location: '海淀区五道口',
+            price: 35,
+            duration: '45分钟',
+            availableTime: '周末全天',
+            tags: ['布偶', '上门喂猫', '新手友好', '周末'],
+            images: ['https://images.numberpets.com/cat2.jpg'],
+            likes: 10,
+            isLiked: true,
+            createTime: '3小时前',
+            serviceType: 'feed'
+          },
+          {
+            id: 6,
+            user: {
+              id: 6,
+              nickname: '小陈',
+              avatar: 'https://images.numberpets.com/avatar6.jpg',
+              rating: 4.8
+            },
+            description: '专业上门喂猫服务，有丰富经验，可以处理各种猫咪',
+            location: '西城区金融街',
+            price: 60,
+            duration: '1小时',
+            availableTime: '工作日晚上',
+            tags: ['专业', '经验丰富', '各种猫咪'],
+            images: ['https://images.numberpets.com/cat3.jpg'],
+            likes: 20,
+            isLiked: false,
+            createTime: '5小时前',
+            serviceType: 'feed'
           }
         ]
       })
@@ -325,6 +394,14 @@ Page({
     
     this.setData({
       'filterForm.timeSlots': timeSlots
+    })
+  },
+
+  // 选择服务类型
+  selectServiceType(e) {
+    const type = e.currentTarget.dataset.type
+    this.setData({
+      'filterForm.serviceType': type
     })
   },
 
